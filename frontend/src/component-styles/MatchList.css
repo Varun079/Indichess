@@ -1,0 +1,35 @@
+.match-list-container {
+    padding: 20px;
+    background-color: #2c2c2c;
+    color: white;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.match-list-container h2 {
+    margin-bottom: 15px;
+    color: #ffd700;
+}
+
+.match-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #444;
+}
+
+.match-item:last-child {
+    border-bottom: none;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.status.player1_won, .status.player2_won {
+    color: #4caf50;
+}
+
+.status.draw {
+    color: #ffa726;
+}

@@ -1,0 +1,83 @@
+.chessboard {
+  width: 100%;
+  height: 100%;
+  /* Changed from 0 */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  /* width and height are inline, but ensuring flex correctness */
+}
+
+.row,
+.board-row {
+  /* Added .board-row support */
+  display: flex;
+  width: 100%;
+  height: 12.5%;
+}
+
+.square {
+  width: 12.5%;
+  /* 1/8th */
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  font-family: 'Arial', sans-serif;
+  cursor: pointer;
+  user-select: none;
+}
+
+.light {
+  background-color: #EEEED2;
+  /* Standard chess color */
+  color: black;
+}
+
+.dark {
+  background-color: #769656;
+  /* Standard chess green */
+  color: black;
+}
+
+.selected {
+  background-color: rgba(255, 255, 0, 0.5) !important;
+}
+
+.highlight {
+  background-color: rgba(155, 199, 0, 0.41) !important;
+}
+
+.valid-move-overlay {
+  /* Not used in current JS but keeping for ref */
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  width: 20%;
+  height: 20%;
+}
+
+.valid {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  /* Light black highlight */
+  position: relative;
+}
+
+.valid::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  /* Optional dot center */
+}

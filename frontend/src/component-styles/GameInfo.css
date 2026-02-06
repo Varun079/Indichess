@@ -1,0 +1,195 @@
+/* GameInfo Styles - Chess.com Style */
+.game-info-wrapper {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.home-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* User Profile Section */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #3a3836;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Streak Section */
+.streak-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #3a3836;
+    border-radius: 10px;
+}
+
+.streak-icon {
+    font-size: 48px;
+    color: #ff6b6b;
+}
+
+.streak-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.streak-label {
+    font-size: 14px;
+    color: #b8b8b8;
+    font-weight: 500;
+}
+
+.streak-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Game Mode Buttons */
+.game-modes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mode-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    background: #3a3836;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.mode-button:hover {
+    background: #4a4846;
+    transform: translateX(5px);
+}
+
+.mode-icon {
+    font-size: 24px;
+    color: #7fa650;
+}
+
+/* Bot Difficulty Selector */
+.bot-difficulty-selector {
+    padding: 30px;
+}
+
+.bot-difficulty-selector h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #fff;
+    font-size: 22px;
+}
+
+.difficulty-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.difficulty-btn {
+    padding: 18px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #3a3836;
+}
+
+.difficulty-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.difficulty-btn.easy {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+.difficulty-btn.medium {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    color: #333;
+}
+
+.difficulty-btn.hard {
+    background: linear-gradient(135deg, #ff9a56 0%, #ff6a00 100%);
+}
+
+.difficulty-btn.very-hard {
+    background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+}
+
+.back-button {
+    width: 100%;
+    padding: 14px;
+    background: #555;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.back-button:hover {
+    background: #666;
+}
+
+/* Clear Data Button */
+.clear-data-btn {
+    padding: 12px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.clear-data-btn:hover {
+    background: #b71c1c;
+}

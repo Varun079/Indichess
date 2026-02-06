@@ -1,0 +1,8 @@
+{
+    "username": "api_test_user",
+    "email": "api_test@example.com",
+    "password": "password123",
+    "roles": [
+        "user"
+    ]
+}

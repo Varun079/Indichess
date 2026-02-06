@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matchmaking Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #1a1a1a; color: #fff; }
+        .log { background: #2a2a2a; padding: 15px; border-radius: 5px; margin: 10px 0; }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .warning { color: #ff9800; }
+        button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; }
+        input { padding: 8px; font-size: 14px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🎮 IndiChess Matchmaking Test</h1>
+    
+    <div class="log">
+        <h3>Step 1: Enter Username</h3>
+        <input type="text" id="username" placeholder="Enter username (e.g., temp)" value="temp">
+        <button onclick="testConnection()">🔌 Test WebSocket Connection</button>
+    </div>
+    
+    <div class="log">
+        <h3>Step 2: Join Matchmaking</h3>
+        <button onclick="joinLobby()" id="joinBtn" disabled>🎯 Join Rapid Matchmaking</button>
+        <button onclick="disconnect()" id="disconnectBtn" disabled>❌ Disconnect</button>
+    </div>
+    
+    <div class="log">
+        <h3>📋 Console Log:</h3>
+        <div id="console" style="font-family: monospace; font-size: 12px;"></div>
+    </div>
+
+    <script>
+        let stompClient = null;
+        let username = null;
+
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const className = type === 'success' ? 'success' : type === 'error' ? 'error' : type === 'warning' ? 'warning' : '';
+            console.innerHTML += `<div class="${className}">${new Date().toLocaleTimeString()} - ${message}</div>`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function testConnection() {
+            username = document.getElementById('username').value;
+            if (!username) {
+                alert('Please enter a username');
+                return;
+            }
+
+            log('🔌 Connecting to WebSocket at ws://localhost:8081/ws...');
+            
+            const socket = new SockJS('http://localhost:8081/ws');
+            stompClient = Stomp.over(socket);
+            
+            stompClient.connect({}, function(frame) {
+                log('✅ WebSocket connected successfully!', 'success');
+                log(`🔔 Subscribing to /user/${username}/queue/match-found...`);
+                
+                stompClient.subscribe(`/user/${username}/queue/match-found`, function(message) {
+                    log('🎉🎉🎉 MATCH FOUND! 🎉🎉🎉', 'success');
+                    const matchData = JSON.parse(message.body);
+                    log(`Match ID: ${matchData.matchId}`, 'success');
+                    log(`Opponent: ${matchData.opponent}`, 'success');
+                    log(`Game Type: ${matchData.gameType}`, 'success');
+                    log('', 'success');
+                    log('==> MATCHMAKING IS WORKING! Both players should now navigate to the game.', 'success');
+                });
+                
+                log('✅ Subscription created', 'success');
+                document.getElementById('joinBtn').disabled = false;
+                document.getElementById('disconnectBtn').disabled = false;
+                
+            }, function(error) {
+                log('❌ WebSocket connection FAILED: ' + error, 'error');
+                log('', 'error');
+                log('==> Check if match-service is running on port 8081', 'error');
+            });
+        }
+
+        function joinLobby() {
+            if (!stompClient || !stompClient.connected) {
+                log('⚠️  Not connected to WebSocket!', 'warning');
+                return;
+            }
+
+            log(`🎯 Joining rapid matchmaking as ${username}...`);
+            stompClient.send('/app/lobby/join', {}, JSON.stringify({
+                username: username,
+                gameType: 'rapid'
+            }));
+            log('✅ Join message sent', 'success');
+            log('⏳ Waiting for opponent... (open this page in another tab with a different username)', 'warning');
+        }
+
+        function disconnect() {
+            if (stompClient) {
+                stompClient.disconnect();
+                log('🔌 Disconnected from WebSocket');
+                document.getElementById('joinBtn').disabled = true;
+                document.getElementById('disconnectBtn').disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>
